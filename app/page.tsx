@@ -1,29 +1,18 @@
 import { BgGradient } from "./components/BgGradient";
-import { NewsletterSignUp } from "./components/NewsletterSignUp";
-import { ChangelogBento } from "./components/ChangelogBento";
 import { fetchAndSortBlogPosts } from "./lib/utils";
-import { SpeakingBento } from "./components/SpeakingBento";
-import { CommunityWallBento } from "./components/CommunityWallBento";
-import { CalendarBento } from "./components/CalendarBento";
 import { FeaturedBlogCard } from "./components/FeaturedBlogCard";
-import { ToolboxBento } from "./components/ToolboxBento";
-import { ConnectionsBento } from "./components/ConnectionsBento";
 import { AnimatedProfilePicture } from "./components/AnimatedProfilePicture";
 import { AnimatedText } from "./components/AnimatedText";
-import { PhotoGallery } from "./components/PhotoGallery";
-import { AboutMeBento } from "./components/AboutMeBento";
-import { AnimatedMobilePhotos } from "./components/AnimatedMobilePhotos";
 import { GridWrapper } from "./components/GridWrapper";
 import clsx from "clsx";
 
 export default async function Home() {
   const allPublishedBlogPosts = await fetchAndSortBlogPosts();
-  const featuredArticles = allPublishedBlogPosts.slice(0, 4);
+  const featuredArticles = allPublishedBlogPosts.slice(0, 6);
 
   const PROFILE_DELAY = 0;
   const HEADING_DELAY = PROFILE_DELAY + 0.2;
   const PARAGRAPH_DELAY = HEADING_DELAY + 0.1;
-  const PHOTOS_DELAY = PARAGRAPH_DELAY + 0.1;
 
   return (
     <section>
@@ -37,8 +26,8 @@ export default async function Home() {
                 delay={HEADING_DELAY}
                 className="mx-auto max-w-2xl text-center text-4xl font-medium leading-tight tracking-tighter text-text-primary md:text-6xl md:leading-[64px]"
               >
-                Hey, I&apos;m Braydon! <br /> Welcome to my corner of the
-                internet!
+                안녕하세요, <br />
+                사이다와콜라입니다!
               </AnimatedText>
             </GridWrapper>
             <GridWrapper>
@@ -48,77 +37,28 @@ export default async function Home() {
                   delay={PARAGRAPH_DELAY}
                   className="leading-8 text-text-secondary"
                 >
-                  I&apos;m a front-end developer with a love for design and a
-                  knack for tinkering. This site is intentionally
-                  over-engineered and serves as my playground for experimenting
-                  with new ideas and seeing what sticks!
+                  사회보장법 변호사로 일하며, 법률과 복지, 육아와 일상의 이야기를 기록합니다.
+                  앞으로 10년간 꾸준히 이어갈 세 가지 테마 — 연구, 기록, 교육 — 을 이곳에 담겠습니다.
                 </AnimatedText>
               </div>
             </GridWrapper>
           </div>
-          <div>
-            {/* Desktop Photos */}
-            <div className="relative hidden h-fit w-full items-center justify-center lg:flex">
-              <PhotoGallery animationDelay={PHOTOS_DELAY} />
-            </div>
-
-            {/* Mobile Photos */}
-            <AnimatedMobilePhotos delay={PHOTOS_DELAY} />
-          </div>
-        </section>
-
-        {/* About Section */}
-        <section className="relative space-y-10 md:space-y-16">
-          {/* <AboutPattern /> */}
-          <div className="space-y-4">
-            <GridWrapper>
-              <div className="text-center text-sm font-medium text-indigo-600">
-                <span>About</span>
-              </div>
-            </GridWrapper>
-            <GridWrapper>
-              <h2 className="mx-auto max-w-lg text-balance text-center text-3xl font-medium leading-10 tracking-tight text-text-primary md:text-4xl">
-                Here&apos;s what sets me apart and makes me unique
-              </h2>
-            </GridWrapper>
-          </div>
-
-          <GridWrapper>
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-12 lg:grid-rows-[14]">
-              <div className="col-span-1 md:col-span-5 lg:col-span-5 lg:row-span-6">
-                <AboutMeBento linkTo="/about" />
-              </div>
-
-              <div className="md:col-span-12 lg:col-span-7 lg:row-span-8">
-                <ConnectionsBento linkTo="/connections" />
-              </div>
-
-              <div className="md:col-span-7 md:row-start-1 lg:col-span-5 lg:row-span-7">
-                <ToolboxBento linkTo="/toolbox" />
-              </div>
-
-              <div className="md:col-span-12 lg:col-span-7 lg:row-span-5">
-                <CalendarBento />
-              </div>
-            </div>
-          </GridWrapper>
         </section>
 
         {/* Blog Section */}
         <section className="relative space-y-10 md:space-y-16">
-          {/* <BlogPattern /> */}
           <div className="relative space-y-4 text-balance">
             <span className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2">
               <BgGradient />
             </span>
             <GridWrapper>
               <div className="text-center text-sm font-medium text-indigo-600">
-                <span>Blog</span>
+                <span>블로그</span>
               </div>
             </GridWrapper>
             <GridWrapper>
               <h2 className="mx-auto max-w-lg text-center text-3xl font-medium leading-10 tracking-tighter text-text-primary md:text-4xl">
-                I like sharing my experiments && knowledge with others
+                법률복지와 일상의 이야기
               </h2>
             </GridWrapper>
           </div>
@@ -128,7 +68,7 @@ export default async function Home() {
               <ul className="z-50 grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
                 {featuredArticles.length > 0 ? (
                   <>
-                    {featuredArticles.slice(0, 4).map((post, index) => (
+                    {featuredArticles.map((post, index) => (
                       <FeaturedBlogCard
                         key={post.slug}
                         slug={post.slug}
@@ -136,50 +76,47 @@ export default async function Home() {
                         title={post.title}
                         summary={post.summary}
                         className={clsx(
-                          // Hide the fourth article on mobile and desktop
-                          index === 3 && "hidden md:block lg:hidden",
+                          // Hide the fourth+ article on mobile
+                          index >= 3 && "hidden md:block",
                         )}
                       />
                     ))}
                   </>
                 ) : (
-                  <p>Nothing to see here yet...</p>
+                  <p>아직 글이 없습니다...</p>
                 )}
               </ul>
             </GridWrapper>
           </div>
         </section>
 
-        {/* My Site Section */}
+        {/* About Section */}
         <section className="relative space-y-10 md:space-y-16">
-          {/* <MySitePattern /> */}
           <div className="space-y-4 text-balance">
             <GridWrapper>
               <div className="text-center text-sm font-medium text-indigo-600">
-                <span>My Site</span>
+                <span>소개</span>
               </div>
             </GridWrapper>
             <GridWrapper>
-              <h2 className="text-center text-3xl font-medium leading-10 tracking-tighter text-text-primary md:mx-auto md:max-w-lg md:text-4xl">
-                My site is a playful sandbox. Explore, experiment, && say hello
+              <h2 className="mx-auto max-w-lg text-center text-3xl font-medium leading-10 tracking-tighter text-text-primary md:text-4xl">
+                10년 기록 프로젝트
               </h2>
             </GridWrapper>
+            <GridWrapper>
+              <div className="mx-auto max-w-2xl text-center text-text-secondary leading-8 mt-4">
+                <p className="mb-4">
+                  <strong>1. 연구</strong> — 사회보장 현장의 목소리를 법학으로 풀어내기
+                </p>
+                <p className="mb-4">
+                  <strong>2. 기록</strong> — 생애 회고를 돕는 이야기 수집
+                </p>
+                <p>
+                  <strong>3. 교육</strong> — 법률복지 지식 나누기
+                </p>
+              </div>
+            </GridWrapper>
           </div>
-
-          <GridWrapper>
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
-              <span className="col-span-1 h-[276px] sm:block md:hidden lg:block">
-                <ChangelogBento />
-              </span>
-              <SpeakingBento />
-              <CommunityWallBento />
-            </div>
-          </GridWrapper>
-        </section>
-
-        {/* Newsletter Section */}
-        <section>
-          <NewsletterSignUp />
         </section>
       </div>
     </section>
