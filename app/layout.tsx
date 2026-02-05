@@ -7,17 +7,20 @@ import { BgGradient } from "./components/BgGradient";
 import { cx } from "./lib/utils";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
+  title: {
+    default: siteMetadata.title,
+    template: `%s | ${siteMetadata.title}`,
+  },
   description: siteMetadata.description,
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
     images: [
       {
-        url: "/braydon_coyer_blogfolio_og.jpg", // Your default OG image
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: siteMetadata.title,
@@ -28,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteMetadata.title,
     description: siteMetadata.description,
-    images: ["/braydon_coyer_blogfolio_og.jpg"],
+    images: ["/og-image.png"],
   },
 };
 
@@ -39,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="ko"
       className={`bg-bg-primary ${GeistMono.variable} ${GeistSans.variable}`}
     >
       <body className="flex min-h-screen flex-col font-sans md:max-w-7xl lg:mx-auto lg:flex-row">
@@ -60,19 +63,6 @@ export default function RootLayout({
           <Footer />
         </main>
       </body>
-
-      <Script id="vemetric-loader" strategy="afterInteractive">
-        {`
-          window.vmtrcq = window.vmtrcq || [];
-          window.vmtrc = window.vmtrc || ((...args) => window.vmtrcq.push(args));
-        `}
-      </Script>
-
-      <Script
-        src="https://cdn.vemetric.com/main.js"
-        data-token="HUO9AbX53v2wkzRu"
-        strategy="afterInteractive"
-      />
     </html>
   );
 }

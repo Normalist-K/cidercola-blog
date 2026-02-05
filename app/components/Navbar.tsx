@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { SocialPill } from "./SocialPill";
 import { usePathname } from "next/navigation";
 import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
 import { useEffect, useState } from "react";
@@ -12,12 +11,8 @@ type NavigationLink = {
 };
 
 const navigationLinks: readonly NavigationLink[] = [
-  { name: "Home", link: "/" },
-  { name: "About", link: "/about" },
-  { name: "Blog", link: "/blog" },
-  { name: "Projects", link: "/projects" },
-  { name: "Speaking", link: "/speaking" },
-  { name: "Toolbox", link: "/toolbox" },
+  { name: "홈", link: "/" },
+  { name: "블로그", link: "/blog" },
 ] as const;
 
 const Navbar: React.FC = () => {
@@ -42,12 +37,8 @@ function DesktopNav() {
       className="hidden h-16 w-full items-center justify-between border-b border-border-primary/50 px-4 md:flex"
     >
       <div className="w-[104px]">
-        <Link href="/" aria-label="Home">
-          <img
-            className="h-6 w-6"
-            src="/bcoyerlogo_dark.svg"
-            alt="Braydon's Logo"
-          />
+        <Link href="/" aria-label="홈" className="text-xl font-bold text-text-primary">
+          🥤
         </Link>
       </div>
       <ul className="flex place-items-center space-x-4 rounded-full border border-border-primary px-5 py-2 text-sm text-gray-500">
@@ -65,7 +56,7 @@ function DesktopNav() {
           </li>
         ))}
       </ul>
-      <SocialPill />
+      <div className="w-[104px]"></div>
     </nav>
   );
 }
@@ -135,12 +126,8 @@ interface NavLogoProps {
 
 const NavLogo: React.FC<NavLogoProps> = ({ onClickCallback }) => {
   return (
-    <Link href="/" onClick={() => onClickCallback(false)} aria-label="Home">
-      <img
-        className="h-8 w-8"
-        src="/bcoyerlogo_dark.svg"
-        alt="Braydon's Logo"
-      />
+    <Link href="/" onClick={() => onClickCallback(false)} aria-label="홈" className="text-2xl">
+      🥤
     </Link>
   );
 };
